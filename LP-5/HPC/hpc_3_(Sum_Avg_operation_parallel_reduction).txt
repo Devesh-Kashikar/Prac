@@ -1,0 +1,64 @@
+// Parallel Reduction Operations using OpenMP
+// Operations:
+// 1. Sum
+// 2. Mean
+// 3. Average
+// 4. Maximum
+//
+// Works on:
+// - VS Code
+// - Dev C++
+// - Online OpenMP Compilers
+
+#include <iostream>
+#include <omp.h>
+#include <climits>
+
+using namespace std;
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    int arr[n];
+
+    cout << "Enter elements:\n";
+    for (int i = 0; i < n; i++)
+    {
+        cin >> arr[i];
+    }
+
+    int sum = 0;
+    int maxVal = INT_MIN;
+
+    // Parallel Sum Reduction
+    #pragma omp parallel for reduction(+:sum)
+    for (int i = 0; i < n; i++)
+    {
+        sum += arr[i];
+    }
+
+    // Parallel Max Reduction
+    #pragma omp parallel for reduction(max:maxVal)
+    for (int i = 0; i < n; i++)
+    {
+        if (arr[i] > maxVal)
+        {
+            maxVal = arr[i];
+        }
+    }
+
+    double average = (double)sum / n;
+    double mean = average;
+
+    cout << "\nResults:\n";
+    cout << "Sum = " << sum << endl;
+    cout << "Maximum = " << maxVal << endl;
+    cout << "Average = " << average << endl;
+    cout << "Mean = " << mean << endl;
+
+    return 0;
+}
